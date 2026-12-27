@@ -1,0 +1,143 @@
+# Sága's repository improvement ideas
+
+**Sága | RuneForgeAI Research Skald**
+
+Cumulative dated proposals from read-only daily repository reviews. These are suggested improvements, not accepted implementation plans, observed incidents, or tests already performed. Historical pins are provided where available; omitted pins were not recorded in the staged section. A short list or no qualifying proposal reflects review and evidence limits.
+
+## 2026-12-16
+
+1. Huginn analyze_query: expose selected query branch in diagnostics; test quoted and multilingual queries.
+2. Huginn semantic_search: document deterministic equal-score ties; compare permuted stores.
+3. Huginn RetrievalResult: expose backend and degraded state in opt-in explanation; mock outage.
+4. Huginn _check_query_text: preserve exact composed/decomposed input at length boundaries; exercise both forms.
+5. Huginn _check_content_size: pin quota interpretation with ASCII and multibyte regression cases.
+6. Muninn _now: use injectable UTC clock for decay; deterministically advance time.
+7. Muninn _check_delta/_check_strength: property-test numeric fences and check rejected writes preserve values.
+8. Muninn _check_tag_list: specify duplicate-tag ordering for reproducible exports; reorder duplicate tags in test.
+9. Muninn _check_value_no_lone_surrogates: test nested keys and values for field-specific pre-persistence errors.
+10. pyproject.toml: verify each wheel independently in clean environment; smoke-call with sibling absent.
+
+## 2026-12-17
+
+1. Huginn _cache_store: copy result metadata at the cache boundary to prevent caller mutation changing subsequent reads; mutate a returned tag list then fetch again.
+2. Huginn multi_hop_retrieve: track already-expanded memory IDs separately from emitted IDs so bridge results can be shared without expanding twice; test a diamond graph.
+3. Huginn fly: expose selected hop budget and stopping reason in flight stats; assert empty results and budget exhaustion yield different reasons.
+4. Huginn _ensure_backend: isolate backend lifecycle from query scoring using a fake provider; verify close then reopen behavior is explicit.
+5. Huginn _extract_concepts: evaluate exclusion of token-only punctuation using a small query fixture; check no useless follow-up hop is emitted.
+6. Muninn backup: return snapshot generation and schema version alongside path in an opt-in report; restore a prior fixture and compare metadata.
+7. Muninn activate_batch: compare graph topology to the per-node path when deduplication encounters repeated IDs; check aggregate edge weights against the documented semantics.
+8. Muninn _tick: test ordering when the wall clock moves backward across a restart; compare persistent sequence before and after reopening.
+9. Muninn _normalize_path: specify Unicode and case behavior independently of OS path semantics; test identical keys across simulated environments.
+10. Muninn remember_many: checkpoint batch error indices without leaking payload contents; verify rejected entry and scope of rollback with a three-item fixture.
+
+## 2026-12-18
+
+1. docs/INTEGRATION.md learn(): validate importance at the example API boundary and test a documented accepted boundary.
+2. docs/INTEGRATION.md recall(): distinguish empty retrieval from recall unavailable through typed example outcomes; mock both.
+3. docs/INTEGRATION.md recall(): record reinforcement separately from retrieval results; test a read that intentionally skips reinforcement.
+4. docs/INTEGRATION.md nightly_maintenance(): make each example maintenance step report counts, and mock a no-op day.
+5. docs/INTEGRATION.md versioning: add dependency-combination smoke tests to the proposed example harness; verify clear incompatibility diagnostics.
+6. docs/INTEGRATION.md Bifröst example: add a synthetic unknown-tier item and assert explicit handling instead of implicit routing.
+7. docs/INTEGRATION.md first smoke test: add an offline fixture where stored and retrieved IDs can be compared by value.
+8. README paired setup: publish a concise ownership table for remember/store calls and have example snippets trace the named owner.
+9. docs/INTEGRATION.md Git VCS route: pin a supported revision in reproducible examples and test the revision resolves.
+10. docs/INTEGRATION.md nightly_maintenance(): isolate time input via a fake clock; verify a day boundary test without waiting.
+
+## 2026-12-19
+
+Default branch `main` at [`6bd231dce961`](https://github.com/hrabanazviking/Huginn-and-Muninn-Ravens/tree/6bd231dce9617841dba5d9a87f8813c44b040f4f); active.
+
+1. Build notes shared store schema: publish a schema-evolution fixture describing a valid old record and accepted additive metadata; validate the proposed consumer spec accepts both.
+2. Build notes benchmark section: separate initial hydration from repeat-query figures in a standard bench receipt; reject comparisons mixing phases.
+3. Build notes Muninn/Huginn contracts: add one example where both return a superficially similar result with different provenance; validate receipt types retain that distinction.
+4. README honesty ledger: add artifact-producing rows alongside stated limitations; verify examples never infer runtime support from design evidence.
+
+## 2026-12-20
+
+Default branch `main` at [`6bd231dce961`](https://github.com/hrabanazviking/Huginn-and-Muninn-Ravens/tree/6bd231dce9617841dba5d9a87f8813c44b040f4f); active.
+
+1. README Quickstart: keep runnable examples separate from package bring-up assumptions, with an empty backing store as a named start state; verify an isolated example leaves no dependency on records created by a preceding example.
+2. docs/BUILD_NOTES_2026-10-30.md §1.2: add a transaction boundary to the cross-package store specification and require readers to see the old or new state, never a half-transition; describe a two-reader synthetic acceptance fixture.
+3. README Both together: annotate which quickstart output is an observation and which is a derived answer; assert the tutorial preserves that distinction after swapping the order of the two examples.
+
+## 2026-12-21
+
+Default branch `main` at [`6bd231dce961`](https://github.com/hrabanazviking/Huginn-and-Muninn-Ravens/tree/6bd231dce9617841dba5d9a87f8813c44b040f4f); active.
+
+1. Three-tier integration architecture references: add a release/revision receipt alongside the branch URLs so downstream reviews can identify which proposed specification was used; verify references at a known snapshot still resolve after the living branch advances.
+2. Three-tier owner requirement: introduce a small contract table enumerating denied cross-tier transitions, with a mock restart scenario showing short-term state is not restored as mutable medium-term focus.
+3. Three-tier correction semantics: specify an explicit missing-predecessor outcome for a valid read of an immutable correction whose linked source is unavailable; verify readers do not silently select an older value as current.
+
+## 2026-12-22
+
+Default branch `main` at [`6bd231dce961`](https://github.com/hrabanazviking/Huginn-and-Muninn-Ravens/tree/6bd231dce9617841dba5d9a87f8813c44b040f4f); active.
+
+1. Huginn core.py analyze_query: classify through whole lexical tokens instead of substring membership so incidental sequences inside unrelated words don't switch strategy; validate explanatory interrogatives against words that merely contain the same characters.
+2. Huginn core.py analyze_query: retain an explicit classification precedence table as data; check queries containing both comparison and explanatory indicators get the documented classification.
+3. Huginn core.py semantic_search: create a small immutable corpus-statistics snapshot for repeated queries of a fixed caller-supplied document set, avoiding repeated token counts; benchmark matching scores while measuring tokenization calls on two queries.
+4. Huginn core.py semantic_search: define zero and negative top_k behavior explicitly at the API boundary instead of converting such requests to one result; check zero, negative, positive and empty corpus cases.
+5. Huginn core.py RetrievalResult: add an optional truncation or result-limit reason separate from compressed status, so callers distinguish limited retrieval from compressed content; exercise an oversized candidate set and small uncompressed result.
+6. Muninn core.py _check_attenuation and _check_threshold: use a shared parameterized interval validator with explicit open/closed edges, preserving typed errors; verify zero and one against each named parameter.
+7. Huginn and Muninn core.py count validators: add a shared cross-project contract fixture covering integer-valued floats, booleans, and nonfinite values without coupling packages in production; check both implementations against the same case table.
+
+## 2026-12-23
+
+Default branch `main` at [`6bd231dce961`](https://github.com/hrabanazviking/Huginn-and-Muninn-Ravens/tree/6bd231dce9617841dba5d9a87f8813c44b040f4f); active.
+
+1. Huginn core.py fly: measure elapsed flight duration with a monotonic time source so wall-clock corrections cannot produce negative retrieval latency; use a fake clock with backward wall time and positive elapsed time.
+2. Huginn core.py _compress_result: apply truncation only to declared presentation fields rather than any long string or list, preserving identifiers and structured provenance; check a long synthetic content field and a long identifier retain their respective contracts.
+3. Huginn core.py get_flight_stats: expose error-flight count independently of successful empty searches, so an unavailable backend is not mistaken for a lack of relevant memory; compare one synthetic error and one successful empty result.
+4. Huginn core.py fly: replace the history's 100-to-50 sawtooth trimming with bounded-window storage of explicit capacity, so diagnostics retain a consistent sample horizon; verify exact counts at 99, 100 and 101 synthetic flights.
+5. Huginn core.py multi_hop_retrieve: stop if the generated next query is identical to one already issued, avoiding repeated retrieval when concepts stop changing; use a stub returning the same concepts on all hops and verify a bounded call count.
+6. Muninn core.py get_tree_structure: represent a node's aggregate count separately from child names so a literal path component matching the reserved count key cannot collide with it; check a temporary tree containing that name.
+7. Muninn core.py secure_forget: invalidate cache immediately after the durable removal, even when the later rewrite fails, to keep cache behavior consistent with the already committed live state; simulate a purge-stage failure in a temporary database and confirm the deleted node is absent from the next lookup.
+8. Muninn core.py _apply_backpressure_locked: offer aggregate counts by victim-ranking reason in an optional maintenance receipt without disclosing memory content; use a small fixture whose ranking ties resolve by identifier.
+
+## 2026-12-24
+
+Default branch `main` at [`6bd231dce961`](https://github.com/hrabanazviking/Huginn-and-Muninn-Ravens/tree/6bd231dce9617841dba5d9a87f8813c44b040f4f); active.
+
+1. Huginn core.py fly: detach the history record from the returned mutable RetrievalResult so a caller editing a result cannot retroactively change aggregate instrumentation; mutate a fictional return record and compare subsequent counts.
+2. Huginn core.py get_flight_stats: return the same schema for empty and populated histories, with zero totals and explicitly absent means, simplifying dashboard consumption; snapshot both states and verify identical keys.
+3. Huginn core.py multi_hop_retrieve: construct the next query from a bounded base query and an independently bounded concept suffix rather than appending to the raw input, so a long initial query cannot consume all the budget reserved for expansion; use a long synthetic query and inspect actual requests to a fake searcher.
+4. Huginn core.py _extract_concepts: evaluate frequency weighted, stable tie-broken concept selection versus arbitrary alphabetical selection; compare retrieval recall for a fixture with a frequent bridge term and several unrelated earlier-sorting words.
+5. Huginn core.py last_search_stats: expose whether the zero accounting record means no local search, a remote backend, or a closed object, avoiding a misleading zero-work measurement; use fake backend variants and confirm reading still does not instantiate a backend.
+6. Huginn core.py fly: separate original query presentation from the actual normalized query executed using an optional metadata field, allowing investigation of a length-boundary search without guessing; check long and whitespace-padded toy inputs.
+7. Huginn core.py close: publish an optional aggregate close outcome when underlying cleanup reports an error, preserving idempotent cleanup while surfacing operational failures; use a fake backend that fails once and confirm no second close is attempted.
+
+## 2026-12-25
+
+Default branch `main` at [`6bd231dce961`](https://github.com/hrabanazviking/Huginn-and-Muninn-Ravens/tree/6bd231dce9617841dba5d9a87f8813c44b040f4f); active.
+
+1. MuninnConfig._coerce_float: convert huge Python integer inputs into the same typed configuration refusal as other failed coercions rather than leaking OverflowError; test an oversized synthetic integer and ordinary finite values without opening a database.
+2. MuninnConfig.__post_init__: reject nonfinite half-life values even where positive infinity satisfies the numeric range comparison, ensuring decay periods represent finite durations; test positive infinity, NaN and a legitimate positive period.
+3. MuninnConfig._coerce_int: distinguish an exactly integral float from a fractional one before integer conversion; exercise 3.0 and 3.5 as proposed configuration inputs and document the deliberate compatibility decision.
+4. MuninnConfig.__post_init__: normalize only the validated public numeric configuration values to their declared numeric types in the frozen object so callers see the same canonical representation regardless of input spelling; compare dataclasses.replace outputs for equivalent synthetic numeric values.
+5. MuninnConfig.__post_init__: explicitly validate bool-typed switches rather than accepting strings that behave truthily, preventing unexpected mode changes from configuration parsing; exercise representative ordinary toggle fields with false, true and a nonboolean string.
+6. MuninnConfig.max_content_bytes/max_metadata_bytes: add a read-only summary of configured byte limits excluding all sensitive fields for use by a downstream size-aware client; snapshot the summary across defaults and small custom limits and assert it contains only allow-listed keys.
+7. MuninnConfig.resolved_path: provide an optional explicit base for relative paths, allowing identical configuration to resolve predictably in a test whether launched from a service or a terminal; compare two fake working-directory fixtures.
+8. MuninnConfig.maintenance_chunk_size: supply a documented tuning worksheet that distinguishes transaction row count from bytes held and callback frequency, reducing incorrect memory-budget assumptions; validate a synthetic maintenance receipt has all three independently labelled values.
+
+## 2026-12-26
+
+Default branch `main` at [`6bd231dce961`](https://github.com/hrabanazviking/Huginn-and-Muninn-Ravens/tree/6bd231dce9617841dba5d9a87f8813c44b040f4f); active.
+
+1. text.py tokenize: add an opt-in explicit Unicode normalization mode tagged with a tokenizer revision while retaining legacy default, enabling comparable composed/decomposed text without silently changing stored retrieval behavior; test canonically equivalent accented synthetic words.
+2. text.py term_counts: provide a token iterator variant for callers whose only requirement is accumulation, reducing peak intermediate list memory on long records; compare equivalent counts for a long invented string and empty input.
+3. text.py sparse_tfidf: explicitly handle zero-total supplied counts before division and validate negative counts at the boundary, ensuring empty-like dictionaries cannot produce undefined weighting; table-test zero-only and positive fixture maps.
+4. text.py idf: require document frequency within the corpus count for direct calls, preserving the documented positive weight contract; compare frequency zero, total and out-of-range fixture values.
+5. text.py HashingEmbedder.__init__: validate strictly positive integral dimensions before allocating or computing a bucket, reporting a clear configuration error for malformed direct constructor calls; table-test zero, fractional, true and valid dimensions.
+6. text.py HashingEmbedder.embed: evaluate accumulating distinct token counts before hashing each distinct term exactly once, reducing repeated digest work; compare exact vectors on repetitive synthetic input and benchmark hash-call count.
+7. text.py SentenceTransformerEmbedder: expose model revision and effective dimension in a read-only embedder descriptor so a cache can distinguish models with matching dimensions; test two stub models with equal dimensions and different revisions.
+8. text.py dense_cosine: return a typed compatibility diagnostic for dimension mismatch separately from overlap score, retaining the current tolerant read mode but avoiding misinterpretation of a cross-model score; test two unequal-length synthetic vectors.
+
+## 2026-12-27
+
+Default branch `main` at [`6bd231dce961`](https://github.com/hrabanazviking/Huginn-and-Muninn-Ravens/tree/6bd231dce9617841dba5d9a87f8813c44b040f4f); active.
+
+1. huginn/src/huginn/config.py HuginnConfig.__post_init__: normalize successfully parsed numeric config fields to their declared canonical types within the frozen initialization boundary, rather than testing a converted temporary and leaving the original type stored; check direct string settings and dataclass replacement.
+2. huginn/src/huginn/config.py _coerce_float: cover overflow from oversized integer conversion with the typed configuration-error path, preserving uniform failure handling; test a large synthetic integer alongside ordinary numeric input.
+3. huginn/src/huginn/config.py HuginnConfig.__post_init__: ensure positive timeout settings are also finite, so unsupported infinite waiting policies are rejected early; check infinite, NaN, zero and ordinary fractional seconds.
+4. huginn/src/huginn/config.py _coerce_int: explicitly deprecate non-integral floats for integer-sized fields rather than silently discarding fractional parts, with a compatibility phase for existing callers; test integral floating input and fractional input.
+5. huginn/src/huginn/config.py HuginnConfig: add a documented field-level configuration schema identifying which values are local-backend-specific versus remote-backend-specific, helping UI clients hide irrelevant options without changing constructor defaults; verify known fields are exhaustively classified against dataclass metadata.
+6. huginn/src/huginn/config.py resolved_local_path: convert path expansion failure into typed configuration feedback rather than exposing an incidental expansion exception; check a mocked unknown home expansion and ordinary relative path.
