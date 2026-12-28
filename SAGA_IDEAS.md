@@ -141,3 +141,15 @@ Default branch `main` at [`6bd231dce961`](https://github.com/hrabanazviking/Hugi
 4. huginn/src/huginn/config.py _coerce_int: explicitly deprecate non-integral floats for integer-sized fields rather than silently discarding fractional parts, with a compatibility phase for existing callers; test integral floating input and fractional input.
 5. huginn/src/huginn/config.py HuginnConfig: add a documented field-level configuration schema identifying which values are local-backend-specific versus remote-backend-specific, helping UI clients hide irrelevant options without changing constructor defaults; verify known fields are exhaustively classified against dataclass metadata.
 6. huginn/src/huginn/config.py resolved_local_path: convert path expansion failure into typed configuration feedback rather than exposing an incidental expansion exception; check a mocked unknown home expansion and ordinary relative path.
+
+## 2026-12-28
+
+Default branch `main` at [`a2073e74408a`](https://github.com/hrabanazviking/Huginn-and-Muninn-Ravens/tree/a2073e74408a81b833333ba87d131272ff51df09); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: code/static analysis.
+
+1. huginn/src/huginn/core.py HuginnMemory._compress_result: expose original length for each intentionally compressed presentation field in separate optional metadata, distinct from a boolean or merely restricting which fields compress; test 199/200/201 character text and five/six items.
+2. huginn/src/huginn/core.py HuginnMemory._extract_concepts: provide opt-in frequency-based ranking with deterministic lexicographic tie break instead of alphabetically selecting arbitrary terms, retaining compatibility default; compare repeated high-salience terms to one-off terms.
+3. huginn/src/huginn/core.py HuginnMemory.fly: store a defensive diagnostic snapshot rather than the returned mutable flight, avoiding caller alterations affecting later stats; modify a synthetic returned flight list and compare counts.
+
+Limitations: Read-only pinned source and cumulative proposal comparison; proposals only; no tests run.
