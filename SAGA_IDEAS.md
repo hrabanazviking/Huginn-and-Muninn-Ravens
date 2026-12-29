@@ -153,3 +153,22 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: code/static a
 3. huginn/src/huginn/core.py HuginnMemory.fly: store a defensive diagnostic snapshot rather than the returned mutable flight, avoiding caller alterations affecting later stats; modify a synthetic returned flight list and compare counts.
 
 Limitations: Read-only pinned source and cumulative proposal comparison; proposals only; no tests run.
+
+## 2026-12-29
+
+Default branch `main` at [`2375a07036be`](https://github.com/hrabanazviking/Huginn-and-Muninn-Ravens/tree/2375a07036be58fe43e689ee27e34d28fd50ea36); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: huginn/src/huginn/_crypto.py and muninn/src/muninn/_attest.py.
+
+1. huginn/src/huginn/_crypto.py open_store_cipher: validate supported encryption metadata version before key derivation, preventing accidental opening under an unimplemented future format; use synthetic supported and unsupported version records.
+2. huginn/src/huginn/_crypto.py open_store_cipher: validate salt and wrapped envelope lengths before expensive key work, yielding actionable typed header errors; test truncated and correctly shaped synthetic headers.
+3. huginn/src/huginn/_crypto.py open_store_cipher: enforce a documented supported iteration policy and return typed configuration feedback for out-of-range metadata; table-test near policy boundaries without expensive key derivation.
+4. huginn/src/huginn/_crypto.py open_store_cipher: distinguish structurally invalid key-check envelopes from wrong-passphrase failures in internal diagnostic codes without revealing protected material; test mock decoder outcomes.
+5. huginn/src/huginn/_crypto.py probe_store: construct a properly escaped SQLite file URI rather than interpolating the path into the URI, supporting ordinary filenames with reserved characters; use isolated filenames containing spaces and number signs.
+6. muninn/src/muninn/_attest.py open_attestation_chain: validate fixed SHA256 head length, canonical hex form and nonnegative count before constructing the chain; use synthetic malformed metadata and valid control.
+7. muninn/src/muninn/_attest.py sync_chain_head: reuse the same header-field validation as open so transaction startup cannot accept a shape the initial open refuses; table-test equivalent records at both entry points.
+8. muninn/src/muninn/_attest.py probe_attestation: separate a missing file from an existing but unreadable database in optional diagnostics while preserving legacy tuple semantics; use temporary missing, valid and non-database files.
+9. muninn/src/muninn/_attest.py verify_attestation: add a structured diagnostic containing expected and observed counts without disclosing row content or keys, keeping the public tamper_detected verdict unchanged; test synthetic count drift and successful match.
+10. muninn/src/muninn/_attest.py AttestationChain: factor one canonical row-to-next-head helper shared by advance and recompute so serialization stays aligned; verify fixed small synthetic rows yield the same incremental and replay heads.
+
+Limitations: Static source review only; no tests executed or code changed.
