@@ -172,3 +172,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: huginn/
 10. muninn/src/muninn/_attest.py AttestationChain: factor one canonical row-to-next-head helper shared by advance and recompute so serialization stays aligned; verify fixed small synthetic rows yield the same incremental and replay heads.
 
 Limitations: Static source review only; no tests executed or code changed.
+
+
+## 2026-12-30
+
+Default branch `main` at [`4281eaae4d5d`](https://github.com/hrabanazviking/Huginn-and-Muninn-Ravens/tree/4281eaae4d5da50575da49f049cfb0747f4bea9f); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned static review: huginn/src/huginn/text.py, huginn/scripts/atlas.py, muninn/scripts/atlas.py; cumulative SAGA_IDEAS.md reviewed.
+
+1. **huginn/scripts/atlas.py run_at_scale** — Wrap the temporary store and close in context-managed cleanup, including exception paths.
+   - Payoff: Repeated benchmarks cannot accumulate orphan scratch directories.
+   - Check: Stub a failure during seeding and verify close and temporary directory cleanup.
+2. **muninn/scripts/atlas.py run_at_scale** — Apply finally-protected store closure and scratch cleanup to the graph benchmark.
+   - Payoff: Prevents disk consumption from interrupted atlas runs.
+   - Check: Simulated failure at activate, verify handle and directory cleanup.
+3. **huginn/scripts/atlas.py main** — Validate all scale values positive and unique before running any benchmark.
+   - Payoff: Malformed scale list cannot consume time or divide by zero.
+   - Check: Parse empty, zero, negative, duplicate and valid scales.
+4. **muninn/scripts/atlas.py main** — Reject empty/nonpositive scales and explicitly bound requested synthetic workload at admission.
+   - Payoff: Operator sees intended workload before allocating graph stores.
+   - Check: Stub runner and confirm invalid values called no run.
+5. **muninn/scripts/atlas.py run_at_scale** — Take a measured seed count immediately after remember and record activation count separately after warm workload.
+   - Payoff: Correctly labels the actual state supporting each measurement.
+   - Check: Synthetic store stats before and after activations must differ at named checkpoints.
+6. **muninn/scripts/atlas.py _bench_ms/run_at_scale** — Reset state between repeat measurements for mutating decay and consolidation or explicitly measure successive passes as distinct samples.
+   - Payoff: Median no longer mixes different graph states invisibly.
+   - Check: Instrument a fake mutating store and compare state at each sample.
+7. **huginn/scripts/atlas.py _search_median** — Name the percentile convention explicitly and use a shared helper for published p95.
+   - Payoff: Readers can compare atlas and regression summaries without hidden estimator differences.
+   - Check: Hand-calculate sample sizes 1, 20, 25 and 50.
+8. **huginn/scripts/atlas.py run_at_scale** — Record aggregate capped/truncated search counts across measured searches, retaining the final-search stats field for compatibility.
+   - Payoff: A single last query no longer stands in for all benchmark semantics.
+   - Check: Synthetic mixed capped and uncapped searches produce distinct aggregate counts.
+9. **muninn/scripts/atlas.py run_at_scale** — Replace side-effect list comprehensions for activation and seeding with loops that discard unused results.
+   - Payoff: Avoids measuring incidental large Python result-list allocation in a memory benchmark.
+   - Check: Compare operation call sequence and peak synthetic allocations.
+10. **huginn/scripts/atlas.py and muninn/scripts/atlas.py run_atlas** — Attach per-scale before/after load observations rather than only final environment snapshot.
+   - Payoff: Long multi-scale experiments preserve load variation for interpretation.
+   - Check: Stub changing load provider across two scales and inspect receipt.
+
+Coverage note: Static sample only; no tests executed or source changed.
+
