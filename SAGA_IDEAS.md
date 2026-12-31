@@ -213,3 +213,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned static
 
 Coverage note: Static sample only; no tests executed or source changed.
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`743a3368cd4d`](https://github.com/hrabanazviking/Huginn-and-Muninn-Ravens/tree/743a3368cd4d4c2588c0ab9257703f7ee42b2bdd); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **huginn/src/huginn/text.py HashingEmbedder.__init__** — Validate direct constructor dimension as positive integer instead of relying on config validation
+   - Payoff: Public use receives clear errors for invalid vector sizes
+   - Check: Check zero, negative, fractional and existing default
+2. **huginn/src/huginn/text.py HashingEmbedder.embed** — Count repeated tokens before hashing and multiply signed bucket contributions by term frequency
+   - Payoff: Cuts hashing work on repetitive text without changing accumulation semantics
+   - Check: Compare vectors and hash call counts on repeated input
+3. **huginn/src/huginn/text.py tokenize** — Add versioned Unicode normalization option without changing existing lexical defaults
+   - Payoff: Equivalent composed/decomposed words can be indexed consistently in newly declared mode
+   - Check: Test accent-equivalent strings and legacy behavior
+4. **huginn/src/huginn/text.py idf** — Define behavior for invalid negative or above-corpus document counts before arithmetic
+   - Payoff: Clear diagnostic instead of meaningless score or division failure
+   - Check: Use synthetic invalid df and valid bounds
+5. **huginn/src/huginn/text.py sparse_tfidf** — Validate supplied count maps contain positive integral frequencies when used directly
+   - Payoff: Avoids zero denominators and nonsensical lexical weights
+   - Check: Check zero-sum map and normal two-token map
+6. **huginn/src/huginn/text.py cosine** — Offer precomputed vector-norm helper for repeated queries on immutable sparse vectors
+   - Payoff: Reduces repeated norm computation
+   - Check: Compare scores and norm calls across two queries
+7. **huginn/src/huginn/text.py dense_cosine** — Document and expose mismatch diagnostic alongside compatibility score rather than silently concealing dimensional disagreement
+   - Payoff: Helps detect stale vector schema
+   - Check: Compare mismatched versus identical dimensions
+8. **huginn/src/huginn/text.py SentenceTransformerEmbedder.embed** — Validate returned embedding shape and finite entries before passing through typed backend error
+   - Payoff: Protects callers from malformed optional-provider results
+   - Check: Use fake encoder returning wrong length and NaN
+9. **huginn/src/huginn/text.py SentenceTransformerEmbedder.embed** — Offer optional batch encoding interface preserving input order and explicit model identity
+   - Payoff: Reduces repeated encoder overhead for ingestion
+   - Check: Fake model records one batched call and ordered outputs
+10. **huginn/src/huginn/text.py dense_cosine** — Define explicit nonfinite vector handling before norm or clamping
+   - Payoff: Invalid numeric inputs cannot silently look similar
+   - Check: Fixture finite vectors, NaN and infinity
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
