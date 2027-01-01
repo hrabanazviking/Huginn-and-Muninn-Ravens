@@ -253,3 +253,37 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Fixture finite vectors, NaN and infinity
 
 Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`78e1cc212ae0`](https://github.com/hrabanazviking/Huginn-and-Muninn-Ravens/tree/78e1cc212ae057582d9b056591f62d7c59bffa52); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **huginn/src/huginn/_crypto.py require_cryptography/_load_aesgcm** — Encryption dependency diagnostics: Make optional dependency check cover successful import of the required AEAD interface, not merely discoverability.
+   - Payoff: Distinguishes an incomplete installation from absent package.
+   - Check: Stub missing module, import failure and valid provider..
+2. **huginn/src/huginn/_crypto.py new_store_cipher** — Rotation measurement: Expose non-content setup timing diagnostics for key derivation separate from database operations.
+   - Payoff: Improves profiling without logging keys or passphrases.
+   - Check: Inject fake timing source; assert no key material in metadata..
+3. **huginn/src/huginn/_crypto.py probe_store** — Typed probe results: Offer structured compatibility result for missing database, unreadable schema and readable unmarked store.
+   - Payoff: Improves maintenance decision clarity.
+   - Check: Temporary mock database classifications..
+4. **muninn/src/muninn/_attest.py AttestationChain** — Read-only chain snapshots: Expose immutable public progress receipt with row count and observation generation only.
+   - Payoff: Allows reporting progress without transferring key-bearing object.
+   - Check: Verify receipt independent from later advance..
+5. **muninn/src/muninn/_attest.py AttestationChain.recompute** — Attestation verification progress: Add optional bounded progress callback reporting rows scanned, without exposing row values.
+   - Payoff: Long startup verification can explain apparent delay.
+   - Check: Synthetic SQLite rows with count-only progress..
+6. **muninn/src/muninn/_attest.py verify_attestation** — Snapshot consistency: Document and test verification under a stable read view of metadata and log.
+   - Payoff: Ensures health verdict refers to one database revision.
+   - Check: Use fictional two-reader snapshot consistency test..
+7. **muninn/src/muninn/_attest.py AttestationChain.recompute** — Verification cost: Add offline scaling benchmark for row count versus elapsed time and allocations, no real records.
+   - Payoff: Quantifies long-log startup costs.
+   - Check: Compare synthetic 100, 1k, 10k rows..
+8. **muninn/src/muninn/_attest.py _row_bytes** — Shared codec golden fixture: Define compatibility fixture across supported interpreter versions for finite numeric representations and Unicode values.
+   - Payoff: Protects existing proof readability after runtime upgrades.
+   - Check: Reproduce fixed synthetic canonical byte digest across supported versions..
+
+Coverage note: 8 qualifying public proposals; bounded sample, no code changes or tests executed.
